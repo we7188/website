@@ -153,6 +153,12 @@ const paymentForm = document.getElementById('payment-form');
 if (paymentForm) {
     paymentForm.addEventListener('submit', function(e) {
         e.preventDefault();
+        const loggedInUser = localStorage.getItem('loggedInUser');
+        if (!loggedInUser) {
+            alert('You must be logged in to make a payment.');
+            window.location.href = 'login.html';
+            return;
+        }
         const phone = document.getElementById('phone').value;
 
         // Simulate M-PESA payment
